@@ -1,0 +1,87 @@
+Q.1. Implement Ensemble ML algorithm on Pima Indians Diabetes Database with bagging 
+(random forest), boosting, voting and Stacking methods and display analysis 
+accordingly. Compare result.          
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, VotingClassifier, StackingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+
+df = pd.read_csv("pima_diabetes.csv")
+
+X = df.drop('Outcome', axis=1)
+y = df['Outcome']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+bagging_model = RandomForestClassifier()
+bagging_model.fit(X_train, y_train)
+bagging_pred = bagging_model.predict(X_test)
+
+boost_model = AdaBoostClassifier()
+boost_model.fit(X_train, y_train)
+boost_pred = boost_model.predict(X_test)
+
+voting_model = VotingClassifier(
+    estimators=[
+        ('rf', RandomForestClassifier()),
+        ('svc', SVC(probability=True))
+    ],
+    voting='soft'
+)
+voting_model.fit(X_train, y_train)
+voting_pred = voting_model.predict(X_test)
+
+stack_model = StackingClassifier(
+    estimators=[
+        ('rf', RandomForestClassifier()),
+        ('svc', SVC(probability=True))
+    ],
+    final_estimator=LogisticRegression()
+)
+stack_model.fit(X_train, y_train)
+stack_pred = stack_model.predict(X_test)
+
+print(bagging_pred)
+print(boost_pred)
+print(voting_pred)
+print(stack_pred)
+
+
+
+
+
+
+
+Q.2. Write a python program to implement Multiple Linear Regression for a house price 
+dataset.          
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("house_price.csv")
+
+X = df[['area', 'bedrooms', 'bathrooms']]
+y = df['price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+
+
+
+ 

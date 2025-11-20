@@ -1,0 +1,51 @@
+1. Implement Ridge Regression and Lasso regression model using boston_houses.csv  
+and take only ‘RM’ and ‘Price’ of the houses. Divide the data as training and testing  
+data. Fit line using Ridge regression and to find price of a house if it contains 5 rooms 
+and compare results.                                                                                             
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import Ridge, Lasso
+
+df = pd.read_csv("boston_houses.csv")
+
+X = df[['RM']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+ridge = Ridge()
+ridge.fit(X_train, y_train)
+
+lasso = Lasso()
+lasso.fit(X_train, y_train)
+
+ridge_pred = ridge.predict([[5]])
+lasso_pred = lasso.predict([[5]])
+
+print("Ridge prediction:", ridge_pred)
+print("Lasso prediction:", lasso_pred)
+
+
+
+Q.2. Write a python program to implement Linear SVM using UniversalBank.csv   
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+
+df = pd.read_csv("UniversalBank.csv")
+
+X = df[['Age', 'Experience', 'Income']]
+y = df['Personal Loan']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+

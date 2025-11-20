@@ -1,0 +1,47 @@
+Q.1. Write a python program to implement Polynomial Linear Regression for  
+Boston Housing Dataset.            
+
+
+import pandas as pd
+from sklearn.datasets import load_boston
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+data = load_boston()
+X = pd.DataFrame(data.data, columns=data.feature_names)[['RM']]
+y = pd.DataFrame(data.target, columns=['PRICE'])
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(X_poly, y, test_size=0.2)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+Q.2. Use K-means clustering model and classify the employees into various income groups 
+or clusters. Preprocess data if require (i.e. drop missing or null values)
+
+
+
+
+import pandas as pd
+from sklearn.cluster import KMeans
+
+df = pd.read_csv("employee_data.csv")
+
+df = df.dropna()
+
+X = df[['Income']]
+
+model = KMeans(n_clusters=3)
+labels = model.fit_predict(X)
+
+df['Cluster'] = labels
+print(df[['Income', 'Cluster']])

@@ -1,0 +1,80 @@
+Q.1. Take iris flower dataset and reduce 4D data to 2D data using PCA. Then train the 
+model and predict new flower with given measurements. 
+
+
+
+from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(X_pca, y, test_size=0.2)
+
+model = KNeighborsClassifier()
+model.fit(X_train, y_train)
+
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+new_flower_pca = pca.transform(new_flower)
+
+prediction = model.predict(new_flower_pca)
+print(prediction)
+
+
+
+
+
+
+
+
+
+
+Q.2. Use K-means clustering model and classify the employees into various income groups 
+or clusters. Preprocess data if require (i.e. drop missing or null values). Use elbow 
+method and Silhouette Score to find value of k.            
+
+
+
+
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("employee_data.csv")
+
+df = df.dropna()
+
+X = df[['Income']]
+
+wcss = []
+for k in range(1, 10):
+    model = KMeans(n_clusters=k)
+    model.fit(X)
+    wcss.append(model.inertia_)
+
+ks = range(2, 10)
+scores = []
+for k in ks:
+    model = KMeans(n_clusters=k)
+    labels = model.fit_predict(X)
+    scores.append(silhouette_score(X, labels))
+
+model = KMeans(n_clusters=3)
+labels = model.fit_predict(X)
+
+df['Cluster'] = labels
+print(df[['Income', 'Cluster']])
+
+
+
+
+
+
+

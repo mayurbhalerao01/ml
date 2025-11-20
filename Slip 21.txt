@@ -1,0 +1,57 @@
+Q.1. Create a multiple linear regression model for house price dataset divide dataset into 
+train and test data while giving it to model and predict prices of house.             
+
+
+
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("house_price.csv")
+
+X = df[['area', 'bedrooms', 'bathrooms']]
+y = df['price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+
+
+
+
+Q.2. Write a python program to implement Linear SVM using UniversalBank.csv. 
+
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+
+df = pd.read_csv("UniversalBank.csv")
+
+X = df[['Age', 'Experience', 'Income']]
+y = df['Personal Loan']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+

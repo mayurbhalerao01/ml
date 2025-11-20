@@ -1,0 +1,65 @@
+Q.1. Create an ANN and train it on house price dataset classify the house price is above 
+average or below average. 
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+
+df = pd.read_csv("house_price.csv")
+
+avg_price = df['price'].mean()
+df['label'] = (df['price'] > avg_price).astype(int)
+
+X = df[['area', 'bedrooms', 'bathrooms']]
+y = df['label']
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = Sequential()
+model.add(Dense(8, activation='relu', input_dim=3))
+model.add(Dense(4, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=10, batch_size=10)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+
+
+
+Q.2. Write a python program to implement multiple Linear Regression for a house price 
+dataset.
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("house_price.csv")
+
+X = df[['area', 'bedrooms', 'bathrooms']]
+y = df['price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+

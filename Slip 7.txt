@@ -1,0 +1,41 @@
+Q.1.  Fit the simple linear regression model to Salary_positions.csv data. Predict the sa 
+of level 11 and level 12 employees. 
+
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("Salary_positions.csv")
+
+X = df[['Level']]
+y = df['Salary']
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(model.predict([[11]]))
+print(model.predict([[12]]))
+
+
+
+Q.2. Write a python program to implement Naive Bayes on weather forecast dataset.
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+
+df = pd.read_csv("weather.csv")
+
+X = df[['Temperature', 'Humidity']]
+y = df['Play']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)

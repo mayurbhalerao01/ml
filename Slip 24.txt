@@ -1,0 +1,64 @@
+Q.1. Write a python program to Implement Decision Tree classifier model on Data which is 
+extracted from images that were taken from genuine and forged banknote-like 
+specimens. 
+(refer UCI dataset https://archive.ics.uci.edu/dataset/267/banknote+authentication) 
+
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv("banknote_authentication.csv")
+
+X = df.drop('class', axis=1)
+y = df['class']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+
+
+
+
+
+
+
+Q.2. Write a python program to implement linear SVM using UniversalBank.csv
+
+
+
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+
+df = pd.read_csv("UniversalBank.csv")
+
+X = df[['Age', 'Experience', 'Income']]
+y = df['Personal Loan']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+
+predicted = model.predict(X_test)
+print(predicted)
+
+
+
+
+
+
+

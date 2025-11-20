@@ -1,0 +1,45 @@
+1. Use Apriori algorithm on groceries dataset to find which items are brought together. 
+Use minimum support =0.25    
+
+import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+
+df = pd.read_csv("groceries.csv")
+df = df.fillna(0)
+
+frequent_items = apriori(df, min_support=0.25, use_colnames=True)
+rules = association_rules(frequent_items, metric="lift", min_threshold=1)
+
+print(frequent_items)
+print(rules)
+
+
+
+
+
+
+
+2. Write a Python program to prepare Scatter Plot for Iris Dataset. Convert Categorical 
+values in numeric format for a dataset.
+
+
+
+
+
+import pandas as pd
+from sklearn.datasets import load_iris
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import LabelEncoder
+
+iris_data = load_iris()
+df = pd.DataFrame(iris_data.data, columns=iris_data.feature_names)
+df['species'] = iris_data.target
+
+label = LabelEncoder()
+df['species'] = label.fit_transform(df['species'])
+
+plt.scatter(df['sepal length (cm)'], df['sepal width (cm)'], c=df['species'])
+plt.xlabel("Sepal Length (cm)")
+plt.ylabel("Sepal Width (cm)")
+plt.show()
+

@@ -1,0 +1,65 @@
+Q.1. Write a python program to categorize the given news text into one of the available 20 
+categories of news groups, using multinomial Naïve Bayes machine learning model. 
+
+
+
+
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+
+data = fetch_20newsgroups(subset='all')
+X_train, X_test, y_train, y_test = train_test_split(
+    data.data, data.target, test_size=0.2
+)
+
+vectorizer = CountVectorizer()
+X_train_vec = vectorizer.fit_transform(X_train)
+X_test_vec = vectorizer.transform(X_test)
+
+model = MultinomialNB()
+model.fit(X_train_vec, y_train)
+
+predicted = model.predict(X_test_vec)
+print(predicted)
+
+
+
+
+
+
+
+
+Q.2. Classify the iris flowers dataset using SVM and find out the flower type depending on 
+the given input data like sepal length, sepal width, petal length and petal width. Find 
+accuracy of all SVM kernels.     
+
+
+
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+kernels = ['linear', 'poly', 'rbf', 'sigmoid']
+
+for k in kernels:
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+    model = SVC(kernel=k)
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    print(k, accuracy_score(y_test, pred))
+
+
+
+
+
+
+
+
